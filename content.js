@@ -31,6 +31,7 @@ function init() {
     createOverlay();
     setupEventListeners();
     updateCurrentVideo();
+    autoSelectSubjectForCurrentVideo();
     loadNotesForCurrentVideo();
   });
 }
@@ -269,7 +270,34 @@ function setupEventListeners() {
 function onUrlChange() {
   console.log('URL changed, updating video');
   updateCurrentVideo();
-  loadNotesForCurrentVideo();
+  // Reload data from storage in case notes were added from another tab/session
+  loadNotesData().then(() => {
+    populateSubjectDropdown();
+    autoSelectSubjectForCurrentVideo();
+    loadNotesForCurrentVideo();
+  });
+}
+
+// Auto-select the subject that contains notes for the current video
+function autoSelectSubjectForCurrentVideo() {
+  if (!currentVideoUrl) return;
+
+  // Check if the currently selected subject already has notes for this video
+  if (currentSubject && notesData.subjects[currentSubject]?.[currentVideoUrl]?.length > 0) {
+    return; // already correct
+  }
+
+  // Search all subjects for one that has notes for this video
+  for (const subject of Object.keys(notesData.subjects)) {
+    const videos = notesData.subjects[subject];
+    if (videos[currentVideoUrl] && videos[currentVideoUrl].length > 0) {
+      currentSubject = subject;
+      const select = document.getElementById('subject-select');
+      if (select) select.value = subject;
+      console.log('Auto-selected subject for current video:', subject);
+      return;
+    }
+  }
 }
 
 // Update current video URL
