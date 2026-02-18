@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Lecture Notes",
+  "version": "1.0.0",
+  "description": "Take timestamped notes while watching YouTube lectures, organize by subject, and export as PDF.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Lecture Notes"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/watch*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": {
+        "default": "Alt+N"
+      },
+      "description": "Toggle notes overlay"
+    },
+    "add-note": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "Add timestamped note"
+    },
+    "export-pdf": {
+      "suggested_key": {
+        "default": "Alt+E"
+      },
+      "description": "Export current video notes as PDF"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["pdf.js", "jspdf.umd.min.js"],
+      "matches": ["*://www.youtube.com/*", "<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

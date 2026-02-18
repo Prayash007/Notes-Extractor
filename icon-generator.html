@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon Generator - YouTube Lecture Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #3ea6ff;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .icon-preview {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    .icon-box {
+      text-align: center;
+    }
+    canvas {
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .icon-label {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #3ea6ff;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #2d8fd8;
+    }
+    .instructions {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+      border-left: 4px solid #3ea6ff;
+    }
+    .instructions h3 {
+      margin-top: 0;
+      color: #3ea6ff;
+    }
+    .instructions ol {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+    .instructions li {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Icon Generator</h1>
+    <p class="subtitle">YouTube Lecture Notes Extension</p>
+    
+    <div class="icon-preview">
+      <div class="icon-box">
+        <div class="icon-label">16x16 (Toolbar)</div>
+        <canvas id="icon16" width="16" height="16"></canvas>
+        <button onclick="downloadIcon('icon16', 'icon16.png')">Download</button>
+      </div>
+      
+      <div class="icon-box">
+        <div class="icon-label">48x48 (Extension Manager)</div>
+        <canvas id="icon48" width="48" height="48"></canvas>
+        <button onclick="downloadIcon('icon48', 'icon48.png')">Download</button>
+      </div>
+      
+      <div class="icon-box">
+        <div class="icon-label">128x128 (Chrome Web Store)</div>
+        <canvas id="icon128" width="128" height="128"></canvas>
+        <button onclick="downloadIcon('icon128', 'icon128.png')">Download</button>
+      </div>
+    </div>
+    
+    <div class="instructions">
+      <h3>How to Use These Icons:</h3>
+      <ol>
+        <li>Click each "Download" button to save the icon files</li>
+        <li>Save them to the <code>icons/</code> folder in your extension directory</li>
+        <li>Make sure the filenames match exactly: <code>icon16.png</code>, <code>icon48.png</code>, <code>icon128.png</code></li>
+        <li>Reload your extension in Chrome from <code>chrome://extensions/</code></li>
+        <li>The icons will now appear in your browser!</li>
+      </ol>
+      <p><strong>Note:</strong> These are simple placeholder icons. Feel free to create custom icons later!</p>
+    </div>
+  </div>
+
+  <script>
+    // Draw icon on canvas at different sizes
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const scale = size / 128; // Base design on 128x128
+      
+      // Clear canvas
+      ctx.clearRect(0, 0, size, size);
+      
+      // Background
+      ctx.fillStyle = '#3ea6ff';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.15);
+      ctx.fill();
+      
+      // Note paper
+      const paperX = size * 0.1875;
+      const paperY = size * 0.15625;
+      const paperW = size * 0.625;
+      const paperH = size * 0.6875;
+      
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(paperX, paperY, paperW, paperH, size * 0.03);
+      ctx.fill();
+      
+      // Lines on paper
+      ctx.strokeStyle = '#3ea6ff';
+      ctx.lineWidth = Math.max(1, size * 0.015);
+      
+      const lineStartX = paperX + size * 0.0625;
+      const lineEndX = paperX + paperW - size * 0.0625;
+      const lineY1 = paperY + size * 0.125;
+      const lineY2 = paperY + size * 0.21875;
+      const lineY3 = paperY + size * 0.3125;
+      const lineY4 = paperY + size * 0.40625;
+      
+      ctx.beginPath();
+      ctx.moveTo(lineStartX, lineY1);
+      ctx.lineTo(lineEndX, lineY1);
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.moveTo(lineStartX, lineY2);
+      ctx.lineTo(lineEndX, lineY2);
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.moveTo(lineStartX, lineY3);
+      ctx.lineTo(lineEndX, lineY3);
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.moveTo(lineStartX, lineY4);
+      ctx.lineTo(lineEndX - size * 0.125, lineY4);
+      ctx.stroke();
+      
+      // Play button (YouTube reference)
+      const playX = size * 0.5;
+      const playY = size * 0.734375;
+      const playR = size * 0.15625;
+      
+      ctx.fillStyle = '#ff0000';
+      ctx.beginPath();
+      ctx.arc(playX, playY, playR, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Triangle
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      const triSize = playR * 0.6;
+      ctx.moveTo(playX - triSize * 0.4, playY - triSize);
+      ctx.lineTo(playX - triSize * 0.4, playY + triSize);
+      ctx.lineTo(playX + triSize * 0.8, playY);
+      ctx.closePath();
+      ctx.fill();
+    }
+    
+    // Download canvas as PNG
+    function downloadIcon(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    
+    // Initialize all canvases
+    window.onload = function() {
+      drawIcon(document.getElementById('icon16'));
+      drawIcon(document.getElementById('icon48'));
+      drawIcon(document.getElementById('icon128'));
+    };
+  </script>
+</body>
+</html>

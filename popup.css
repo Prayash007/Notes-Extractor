@@ -1,0 +1,363 @@
+/* Popup dashboard styles for YouTube Lecture Notes extension */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 450px;
+  min-height: 500px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #1f1f1f;
+  color: #ffffff;
+}
+
+.popup-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Header */
+.popup-header {
+  background: linear-gradient(135deg, #3ea6ff 0%, #065fd4 100%);
+  padding: 20px;
+  text-align: center;
+}
+
+.popup-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* Content */
+.popup-content {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+/* Action Bar */
+.action-bar {
+  margin-bottom: 15px;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.btn-primary {
+  background: #00c853;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #00a844;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 200, 83, 0.3);
+}
+
+.btn-secondary {
+  background: #3ea6ff;
+  color: #ffffff;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.btn-secondary:hover {
+  background: #2d8fd8;
+}
+
+.btn-danger {
+  background: #ff4444;
+  color: #ffffff;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.btn-danger:hover {
+  background: #ff0000;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999999;
+}
+
+.empty-state p {
+  margin-bottom: 8px;
+}
+
+.hint {
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Subject Item */
+.subject-item {
+  background: #282828;
+  border: 1px solid #3ea6ff;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.subject-header {
+  padding: 12px 15px;
+  background: #333333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.subject-header:hover {
+  background: #3a3a3a;
+}
+
+.subject-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #3ea6ff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-count {
+  font-size: 12px;
+  color: #999999;
+  font-weight: normal;
+  margin-left: 8px;
+}
+
+.subject-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.subject-header .btn {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.expand-icon {
+  font-size: 12px;
+  color: #999999;
+  transition: transform 0.2s;
+}
+
+.subject-header.expanded .expand-icon {
+  transform: rotate(90deg);
+}
+
+/* Videos List */
+.videos-list {
+  padding: 10px 15px;
+  display: none;
+  background: #242424;
+}
+
+.videos-list.expanded {
+  display: block;
+}
+
+.video-item {
+  padding: 10px;
+  background: #2a2a2a;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  border-left: 3px solid #3ea6ff;
+}
+
+.video-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 5px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.video-title:hover {
+  color: #3ea6ff;
+  text-decoration: underline;
+}
+
+.video-url {
+  font-size: 11px;
+  color: #999999;
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+
+.notes-preview {
+  font-size: 12px;
+  color: #cccccc;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #3a3a3a;
+}
+
+.notes-preview-item {
+  margin-bottom: 5px;
+  display: flex;
+  gap: 8px;
+}
+
+.notes-preview-timestamp {
+  color: #3ea6ff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.notes-preview-text {
+  color: #999999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.show-all-notes {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #3ea6ff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.show-all-notes:hover {
+  color: #2d8fd8;
+}
+
+/* Note Item (detailed view) */
+.note-item-detailed {
+  background: #2a2a2a;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  display: flex;
+  gap: 8px;
+}
+
+.note-item-detailed .note-timestamp {
+  color: #3ea6ff;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.note-item-detailed .note-text {
+  flex: 1;
+  font-size: 12px;
+  color: #cccccc;
+  line-height: 1.4;
+}
+
+/* Footer */
+.popup-footer {
+  background: #282828;
+  padding: 12px;
+  text-align: center;
+  border-top: 1px solid #3ea6ff;
+}
+
+.popup-footer p {
+  font-size: 12px;
+  color: #999999;
+  font-style: italic;
+}
+
+/* Scrollbar */
+.popup-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.popup-content::-webkit-scrollbar-track {
+  background: #1f1f1f;
+}
+
+.popup-content::-webkit-scrollbar-thumb {
+  background: #3ea6ff;
+  border-radius: 4px;
+}
+
+.popup-content::-webkit-scrollbar-thumb:hover {
+  background: #2d8fd8;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subject-item {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Delete confirmation */
+.delete-confirm {
+  background: #ff4444;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.delete-confirm-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.delete-confirm-buttons button {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.confirm-yes {
+  background: #ffffff;
+  color: #ff4444;
+}
+
+.confirm-no {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}

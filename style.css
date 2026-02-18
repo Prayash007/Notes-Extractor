@@ -1,0 +1,451 @@
+/* Overlay and popup styling for YouTube Lecture Notes extension */
+
+/* ========================================
+   OVERLAY PANEL STYLES (on YouTube page)
+   ======================================== */
+
+#yt-notes-overlay {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 380px;
+  height: 600px;
+  background: #1f1f1f;
+  border: 1px solid #3ea6ff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  resize: both;
+  overflow: hidden;
+  min-width: 300px;
+  min-height: 400px;
+}
+
+#yt-notes-overlay.hidden {
+  display: none;
+}
+
+/* Header with drag handle */
+.notes-header {
+  background: #282828;
+  padding: 12px 15px;
+  cursor: move;
+  border-bottom: 1px solid #3ea6ff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.notes-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #3ea6ff;
+}
+
+.notes-close-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  line-height: 20px;
+  transition: color 0.2s;
+}
+
+.notes-close-btn:hover {
+  color: #ff4444;
+}
+
+/* Content area */
+.notes-content {
+  padding: 15px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Subject selection */
+.subject-section {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.subject-section label {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+#subject-select {
+  flex: 1;
+  padding: 8px;
+  background: #282828;
+  color: #ffffff;
+  border: 1px solid #3ea6ff;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#new-subject-btn {
+  padding: 8px 12px;
+  background: #3ea6ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+#new-subject-btn:hover {
+  background: #2d8fd8;
+}
+
+/* Note input area */
+.note-input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#note-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  background: #282828;
+  color: #ffffff;
+  border: 1px solid #3ea6ff;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+#note-textarea::placeholder {
+  color: #999999;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+}
+
+#add-note-btn {
+  flex: 1;
+  padding: 10px 15px;
+  background: #00c853;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#add-note-btn:hover {
+  background: #00a844;
+}
+
+#screenshot-btn {
+  padding: 10px 15px;
+  background: #ff6b00;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+#screenshot-btn:hover {
+  background: #e55d00;
+}
+
+/* Screenshot preview */
+.screenshot-preview {
+  margin-top: 8px;
+  display: none;
+  position: relative;
+}
+
+.screenshot-preview.show {
+  display: block;
+}
+
+.screenshot-preview img {
+  max-width: 100%;
+  border-radius: 4px;
+  border: 2px solid #3ea6ff;
+}
+
+.screenshot-remove {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.screenshot-remove:hover {
+  background: #ff0000;
+}
+
+/* Notes list */
+.notes-list-section {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+  max-height: 250px;
+}
+
+.notes-list-section h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3ea6ff;
+}
+
+.note-item {
+  background: #282828;
+  padding: 10px;
+  border-radius: 4px;
+  border-left: 3px solid #3ea6ff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note-header {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.note-timestamp {
+  color: #3ea6ff;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s;
+  user-select: none;
+}
+
+.note-timestamp:hover {
+  color: #2d8fd8;
+  text-decoration: underline;
+}
+
+.note-text {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e0e0e0;
+  word-wrap: break-word;
+}
+
+.note-screenshot {
+  margin-top: 5px;
+  max-width: 100%;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #3ea6ff;
+  transition: transform 0.2s;
+}
+
+.note-screenshot:hover {
+  transform: scale(1.02);
+}
+
+.note-delete {
+  background: none;
+  border: none;
+  color: #ff4444;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  line-height: 18px;
+  transition: color 0.2s;
+}
+
+.note-delete:hover {
+  color: #ff0000;
+}
+
+.no-notes {
+  color: #999999;
+  font-style: italic;
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Action buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #3ea6ff;
+}
+
+.action-buttons button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#save-notes-btn {
+  background: #3ea6ff;
+  color: #ffffff;
+}
+
+#save-notes-btn:hover {
+  opacity: 0.8;
+}
+
+#export-pdf-btn {
+  background: #ff6b00;
+  color: #ffffff;
+}
+
+#export-pdf-btn:hover {
+  opacity: 0.8;
+}
+
+/* Scrollbar styling */
+.notes-content::-webkit-scrollbar,
+.notes-list-section::-webkit-scrollbar {
+  width: 8px;
+}
+
+.notes-content::-webkit-scrollbar-track,
+.notes-list-section::-webkit-scrollbar-track {
+  background: #1f1f1f;
+}
+
+.notes-content::-webkit-scrollbar-thumb,
+.notes-list-section::-webkit-scrollbar-thumb {
+  background: #3ea6ff;
+  border-radius: 4px;
+}
+
+.notes-content::-webkit-scrollbar-thumb:hover,
+.notes-list-section::-webkit-scrollbar-thumb:hover {
+  background: #2d8fd8;
+}
+
+/* Screenshot modal */
+.screenshot-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.screenshot-modal.show {
+  display: flex;
+}
+
+.screenshot-modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.screenshot-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.screenshot-modal-close:hover {
+  background: #ff0000;
+}
+
+/* Light theme (optional) */
+#yt-notes-overlay.light-theme {
+  background: #ffffff;
+  color: #000000;
+  border-color: #065fd4;
+}
+
+#yt-notes-overlay.light-theme .notes-header {
+  background: #f9f9f9;
+  border-color: #065fd4;
+}
+
+#yt-notes-overlay.light-theme .notes-header h3 {
+  color: #065fd4;
+}
+
+#yt-notes-overlay.light-theme #subject-select,
+#yt-notes-overlay.light-theme #note-textarea,
+#yt-notes-overlay.light-theme .note-item {
+  background: #f9f9f9;
+  color: #000000;
+  border-color: #065fd4;
+}
+
+#yt-notes-overlay.light-theme .note-timestamp,
+#yt-notes-overlay.light-theme .notes-list-section h4 {
+  color: #065fd4;
+}
+
+#yt-notes-overlay.light-theme .note-text {
+  color: #202020;
+}

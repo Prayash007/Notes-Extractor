@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Lecture Notes</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>📝 YouTube Lecture Notes</h1>
+      <p class="subtitle">Organize your learning notes by subject</p>
+    </header>
+    
+    <div class="popup-content">
+      <!-- Add New Subject Button -->
+      <div class="action-bar">
+        <button id="add-subject-btn" class="btn btn-primary">
+          ➕ Add New Subject
+        </button>
+      </div>
+      
+      <!-- Subjects List -->
+      <div id="subjects-container">
+        <div class="empty-state" id="empty-state">
+          <p>No subjects yet!</p>
+          <p class="hint">Create a subject and start taking notes on YouTube videos.</p>
+        </div>
+      </div>
+    </div>
+    
+    <footer class="popup-footer">
+      <p>Visit a YouTube video to start taking notes!</p>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
